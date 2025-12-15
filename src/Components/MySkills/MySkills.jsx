@@ -32,11 +32,11 @@ const MySkills = () => {
 
         {/* RIGHT CONTENT */}
         <div className="lg:col-span-8">
-          <h3 className="text-blue-500 text-3xl sm:text-4xl font-semibold border-b border-blue-500/40 pb-2 mb-4">
+          <h3 className="text-blue-500 text-3xl sm:text-4xl font-semibold border-b border-blue-500/40 pb-2 mb-4 md:text-left text-center">
             My Work
           </h3>
 
-          <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-8">
+          <p className="text-neutral-300 text-center text-sm sm:text-base leading-relaxed max-w-2xl mb-8 md:text-left">
             MysticFramesOfC is a photography page focused on capturing real
             moments, emotions, and visual stories through the lens. Each photo
             reflects a unique perspective, highlighting beauty in everyday life,
