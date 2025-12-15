@@ -4,7 +4,7 @@
   padding: 4px;
   border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 0 30px rgba(0, 140, 255, 0.45);
+  box-shadow: 0 0 28px rgba(0, 140, 255, 0.45);
 }
 
 .animated-border::before {
@@ -18,7 +18,7 @@
     #8b5cf6,
     #3b82f6
   );
-  animation: border-spin 10s linear infinite;
+  animation: border-spin 9s linear infinite;
   z-index: 1;
 }
 

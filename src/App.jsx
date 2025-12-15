@@ -4,6 +4,7 @@ import Gallery from "./Components/Gallery/Gallery";
 import MySkills from "./Components/MySkills/MySkills";
 import Navbar from "./Components/Navbar";
 import InstaLab from "./Components/InstaLab/InstaLab";
+import Footer from "./Footer";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
 
       <InstaLab />
         <About />
+        <Footer/>
     </>
   );
 }
