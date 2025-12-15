@@ -1,0 +1,51 @@
+.animated-border {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  padding: 4px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 140, 255, 0.45);
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: conic-gradient(
+    #3b82f6,
+    #06b6d4,
+    #8b5cf6,
+    #3b82f6
+  );
+  animation: border-spin 10s linear infinite;
+  z-index: 1;
+}
+
+.animated-border::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #000;
+  border-radius: 22px;
+  z-index: 2;
+}
+
+.border-img {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.animated-border:hover::before {
+  animation-play-state: paused;
+}
+
+@keyframes border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
