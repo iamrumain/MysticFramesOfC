@@ -11,79 +11,116 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="flex items-center border mx-4 max-md:w-full justify-center mt-2 border-slate-700 px-6 py-4 rounded-full text-white text-sm relative">
-      
-      {/* Logo */}
-      {/* <a href="/">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-          <circle cx="4.706" cy="16" r="4.706" fill="#D9D9D9" />
-          <circle cx="16.001" cy="4.706" r="4.706" fill="#D9D9D9" />
-          <circle cx="16.001" cy="27.294" r="4.706" fill="#D9D9D9" />
-          <circle cx="27.294" cy="16" r="4.706" fill="#D9D9D9" />
-        </svg>
-      </a> */}
-
-      {/* Desktop Links */}
-      <div className="hidden md:flex items-center gap-6 ml-7">
-        {navLinks.map((link) => (
-          <a
-            key={link.name}
-            href={link.path}
-            className="relative overflow-hidden h-6 group"
-          >
-            <span className="block group-hover:-translate-y-full transition-transform duration-300">
-              {link.name}
-            </span>
-            <span className="block absolute top-full left-0 group-hover:-translate-y-full transition-transform duration-300">
-              {link.name}
-            </span>
-          </a>
-        ))}
-      </div>
-
-      {/* Desktop Buttons */}
-      <div className="hidden ml-14 md:flex items-center gap-4">
-        <button className="border border-slate-600 hover:bg-slate-800 px-4 py-2 rounded-full">
-          Contact
-        </button>
-        <button className="bg-white text-black px-4 py-2 rounded-full hover:bg-slate-100 transition">
-          Get Started
-        </button>
-      </div>
-
-      {/* Mobile Toggle */}
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        className="md:hidden text-gray-300"
+    <header className="w-full flex justify-center pt-4 z-50 relative">
+      <nav
+        className="
+          w-full max-w-6xl
+          flex items-center justify-between
+          px-6 py-3
+          rounded-full
+          border border-slate-700
+          bg-black/60 backdrop-blur
+          text-white text-sm
+          relative
+        "
+        role="navigation"
+        aria-label="Main navigation"
       >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+        {/* LOGO */}
+        <a href="/" className="font-semibold tracking-wide">
+          Mystic
+        </a>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="absolute top-24 left-0 w-full bg-black flex flex-col items-center gap-4 py-6 md:hidden">
+        {/* DESKTOP LINKS */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.path}
+              className="
+                relative h-5 overflow-hidden
+                font-medium
+                group
+              "
+            >
+              <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+                {link.name}
+              </span>
+              <span className="absolute inset-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+                {link.name}
+              </span>
+            </a>
+          ))}
+        </div>
+
+        {/* DESKTOP ACTIONS */}
+        <div className="hidden md:flex items-center gap-3">
+          <button className="px-4 py-2 rounded-full border border-slate-600 hover:bg-slate-800 transition">
+            Contact
+          </button>
+          <button className="px-4 py-2 rounded-full bg-white text-black hover:bg-slate-100 transition">
+            Get Started
+          </button>
+        </div>
+
+        {/* MOBILE TOGGLE */}
+        <button
+          onClick={() => setMenuOpen((v) => !v)}
+          className="md:hidden"
+          aria-label="Toggle menu"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+        {/* MOBILE MENU */}
+        <div
+          className={`
+            absolute left-1/2 top-full mt-4
+            w-[92%]
+            -translate-x-1/2
+            rounded-2xl
+            border border-slate-700
+            bg-black/95
+            backdrop-blur
+            px-6 py-6
+            flex flex-col items-center gap-5
+            md:hidden
+            transition-all duration-300
+            ${menuOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}
+          `}
+        >
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.path}
               onClick={() => setMenuOpen(false)}
-              className="hover:text-indigo-500"
+              className="text-base hover:text-indigo-400 transition"
             >
               {link.name}
             </a>
           ))}
 
-          <button className="border border-slate-600 px-4 py-2 rounded-full">
+          <button className="w-full px-4 py-2 rounded-full border border-slate-600">
             Contact
           </button>
-          <button className="bg-white text-black px-4 py-2 rounded-full">
+          <button className="w-full px-4 py-2 rounded-full bg-white text-black">
             Get Started
           </button>
         </div>
-      )}
-    </nav>
+      </nav>
+    </header>
   );
 };
 

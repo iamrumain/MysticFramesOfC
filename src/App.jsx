@@ -11,11 +11,12 @@ function App() {
       <Navbar />
 
       <Banner />
-      <About />
+    
       <MySkills />
       <Gallery autoPlay={true} interval={10000} />
 
       <InstaLab />
+        <About />
     </>
   );
 }

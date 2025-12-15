@@ -1,5 +1,5 @@
 import React from "react";
-
+import pic from "../../assets/pic.jpg"
 
 export default function InstaProfile() {
   return (
@@ -7,7 +7,7 @@ export default function InstaProfile() {
      
         <img
          
-          src="/public/pic.jpg"
+          src={pic}
           alt="Instagram profile"
           className="
             w-42 h-42
